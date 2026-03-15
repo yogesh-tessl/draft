@@ -175,6 +175,23 @@ Too niche and security-sensitive for a general-purpose development plugin.
 5. **Diff-awareness**: Commands should auto-scope to what actually changed rather than analyzing everything.
 6. **Cognitive gear metaphor**: Explicitly name the "mode" or "role" being adopted — it primes better behavior.
 
+## Additional Technical Insights
+
+### Zero-Protocol-Overhead Browser
+gstack's browser is a compiled Bun binary communicating with a Chromium daemon over localhost HTTP. Their ARCHITECTURE.md explicitly contrasts this with MCP-based tools: "In a 20-command browser session, MCP tools burn 30,000-40,000 tokens on protocol framing alone. gstack burns zero." Plain stdout eliminates all protocol overhead. Element selection uses Playwright's `ariaSnapshot()` API (accessibility tree with `@e1`, `@e2` refs) — stable, non-invasive, CSP-safe.
+
+### TODOS.md as Living Backlog
+A unified task tracker that `/ship` auto-marks as completed based on diff analysis, `/retro` reads for backlog health, and planning skills propose additions to. Draft could adopt a similar pattern where tracks.md or a project-level backlog is auto-maintained by commands.
+
+### LLM-as-Judge Documentation Testing
+gstack uses Claude Sonnet to score generated documentation on clarity, completeness, and actionability, with regression tests against baselines. A novel approach to preventing prompt/skill quality degradation that Draft could adopt for SKILL.md quality assurance.
+
+### Template-Driven Skill Docs
+SKILL.md files are generated from `.tmpl` templates with auto-filled command references from source code. CI validates that generated docs match committed ones, preventing documentation drift. Draft's build-integrations.sh does something similar but could extend this pattern.
+
+### Rapid Iteration
+gstack went from v0.0.1 to v0.3.9 in 4 days (March 11-15, 2026), shipping 19+ releases with major features (QA framework, cookie import, template system, E2E observability, self-upgrade). This velocity suggests the "cognitive gears" approach is highly productive for its own development.
+
 ## Summary
 
 gstack and Draft are complementary more than competitive. Draft excels at **structured context and specification** (what to build and why), while gstack excels at **workflow automation and verification** (shipping, QA, retrospectives). The highest-value adaptations are `/draft:ship`, scope mode selection, `/draft:retro`, and diff-aware reviews — all of which fill gaps in Draft's current lifecycle without conflicting with its context-driven methodology.
