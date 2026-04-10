@@ -35,7 +35,7 @@ init → new-track → implement → review
 | `/draft:implement` | Execute tasks from plan with TDD | review (phase boundaries), testing-strategy (TDD context) |
 | `/draft:review` | Three-stage code review | coverage (if TDD enabled), bughunt (with --full) |
 
-### Specialist Commands (21 commands)
+### Specialist Commands (24 commands)
 
 **Setup & Navigation:**
 | `/draft` | This overview | `/draft:index` | Monorepo service aggregation |
@@ -58,6 +58,7 @@ init → new-track → implement → review
 | `/draft:coverage` | Code coverage report (target 95%+) |
 | `/draft:testing-strategy` | Test plan design with coverage targets |
 | `/draft:learn` | Discover coding patterns and update guardrails |
+| `/draft:assist-review` | Human-in-the-loop review assistant |
 
 **Debugging:**
 | Command | Purpose |
@@ -77,6 +78,16 @@ init → new-track → implement → review
 | Command | Purpose |
 |---------|---------|
 | `/draft:documentation` | Technical docs (readme, runbook, api, onboarding) |
+
+**Analytics:**
+| Command | Purpose |
+|---------|---------|
+| `/draft:impact` | Track ROI and telemetry analytics |
+
+**Onboarding:**
+| Command | Purpose |
+|---------|---------|
+| `/draft:tour` | Interactive codebase onboarding tour |
 
 **Integration:**
 | Command | Purpose |
@@ -178,6 +189,9 @@ You can also use natural language:
 | "standup", "what did I do" | `/draft:standup` |
 | "incident", "outage", "post-mortem" | `/draft:incident-response` |
 | "write docs", "documentation", "runbook" | `/draft:documentation` |
+| "assist review", "help review PR" | `/draft:assist-review` |
+| "impact analysis", "track ROI" | `/draft:impact` |
+| "tour codebase", "onboard me" | `/draft:tour` |
 
 
 ## Need Help?

@@ -505,10 +505,10 @@ Not every codebase has every concept. Apply these rules:
 | Is containerized / has infra config | Add: Dockerfile, Kubernetes manifests, Helm charts, Terraform, CI/CD pipeline |
 | Is a single-threaded / simple module | Simplify Section 8 (Concurrency) to note "single-threaded" and skip detailed thread maps |
 | Has no configuration flags | Adapt Section 22 to cover whatever config mechanism exists (env vars, YAML, JSON, TOML, .env) |
-| Has no domain model / is pure infrastructure | Simplify Section 26 (Domain Model) — note "infrastructure-only, no domain entities" |
-| Is a single-service / no inter-service communication | Simplify Section 28 (Interaction Surfaces) — focus on human interaction layers and external APIs only |
+| Has no domain model / is pure infrastructure | Simplify Section 29 (Domain Model) — note "infrastructure-only, no domain entities" |
+| Is a single-service / no inter-service communication | Simplify Section 31 (Interaction Surfaces) — focus on human interaction layers and external APIs only |
 | Has no feature flags / remote config | Skip feature flags subsection in Section 22 |
-| Has no event/message system | Skip Section 28.4 (Event & Message Contracts) |
+| Has no event/message system | Skip Section 31.4 (Event & Message Contracts) |
 
 ---
 
@@ -734,7 +734,7 @@ Follow these steps in order. The specific files to look for depend on the langua
     - A "plugin system" that lives across `core/`, `plugins/`, and `registry/`
     - Virtual modules defined by import clusters rather than directory boundaries
 
-    **Add these to the final module list.** The final module list = structural candidates (1b Tier 1 + Tier 2) ∪ logical modules (Phase 2 discovery). This combined list drives Section 5.3 (Component Map), Section 7 (per-module deep dives), and Section 14 (Cross-Module Integration).
+    **Add these to the final module list.** The final module list = structural candidates (1b Tier 1 + Tier 2) ∪ logical modules (Phase 2 discovery). This combined list drives Section 5 (Component Map), Section 7 (per-module deep dives), and Section 14 (Cross-Module Integration).
 
 #### Phase 3: Depth (Trace the Flows)
 

@@ -1,6 +1,6 @@
 # Skill Dependency Graph
 
-> Reference artifact mapping relationships between all 25 Draft skills. Not a skill itself.
+> Reference artifact mapping relationships between all 28 Draft skills. Not a skill itself.
 > Regenerate after adding/removing skills or changing cross-skill references.
 
 ---
@@ -14,7 +14,7 @@ init → new-track → implement → review
                        └───────────┘  (auto-invoked at phase boundaries)
 ```
 
-### Specialist Commands (21 commands)
+### Specialist Commands (24 commands)
 Grouped into subsystems that primary commands auto-invoke or that users invoke directly.
 
 ---
@@ -43,6 +43,7 @@ graph TD
         coverage["/draft:coverage"]
         testing-strategy["/draft:testing-strategy"]
         learn["/draft:learn"]
+        assist-review["/draft:assist-review"]
     end
 
     subgraph "Debugging"
@@ -69,6 +70,14 @@ graph TD
     subgraph "Integration"
         jira-preview["/draft:jira-preview"]
         jira-create["/draft:jira-create"]
+    end
+
+    subgraph "Analytics"
+        impact["/draft:impact"]
+    end
+
+    subgraph "Onboarding"
+        tour["/draft:tour"]
     end
 
     subgraph "Navigation"
@@ -170,6 +179,9 @@ graph TD
 | `index` | init (per-service) | -- | service-index.md, dependency-graph.md, tech-matrix.md |
 | `jira-preview` | new-track | jira-create | jira-export-latest.md |
 | `jira-create` | jira-preview | -- | Creates Jira issues via API |
+| `assist-review` | init, new-track | -- | Human-in-the-loop review assistant |
+| `impact` | init | -- | Track ROI and telemetry analytics |
+| `tour` | init | -- | Interactive codebase onboarding |
 | `draft` | -- | -- | Navigation only -- references all skills |
 
 ## Execution Chains
